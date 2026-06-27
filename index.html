@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>מערכת גאנט חינוך חברתי יוצר PRO • בית ספר טכנולוגי שגב שלום</title>
+<script src="https://www.gstatic.com/charts/loader.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--primary:#0b63b6;--bg:#f4f7fb;--card:#fff;--line:#dfe6f0;--text:#102033;--muted:#667085;--green:#16a34a;--orange:#f97316;--purple:#7c3aed;--red:#dc2626;--dark:#111827;--shadow:0 12px 30px rgba(16,32,51,.12);--radius:18px}
+*{box-sizing:border-box} body{margin:0;font-family:David, Arial, Helvetica, sans-serif;background:var(--bg);color:var(--text)} button,input,select,textarea{font-family:inherit}
+.loginOverlay{position:fixed;inset:0;background:linear-gradient(135deg,#0b63b6,#102033);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.loginCard{width:min(520px,96vw);background:white;border-radius:28px;box-shadow:0 28px 80px rgba(0,0,0,.34);overflow:hidden}.loginHero{background:linear-gradient(135deg,#0b63b6,#2563eb);color:white;padding:26px;text-align:center}.loginHero h1{margin:0;font-size:28px}.loginHero p{margin:10px 0 0;opacity:.92;line-height:1.6}.loginBody{padding:24px}.loginBody input,.loginBody select{width:100%;padding:13px;border:1px solid var(--line);border-radius:14px;margin:8px 0 12px;font-size:16px}.loginActions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.loginMsg{height:20px;color:var(--red);font-weight:700;font-size:14px}
+.app{display:none;min-height:100vh}.app.logged{display:block}.layout{display:flex;min-height:100vh}.sidebar{width:280px;background:#0b2f63;color:white;position:fixed;right:0;top:0;bottom:0;padding:18px;overflow:auto;z-index:50}.brand{border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:16px;margin-bottom:14px}.brand h2{margin:0;font-size:22px}.brand p{margin:8px 0 0;font-size:14px;opacity:.82;line-height:1.5}.navBtn{width:100%;display:flex;align-items:center;gap:10px;background:transparent;color:white;border:1px solid rgba(255,255,255,.14);padding:12px 14px;border-radius:14px;margin:8px 0;cursor:pointer;text-align:right;font-weight:700}.navBtn:hover,.navBtn.active{background:rgba(255,255,255,.14)}
+.main{margin-right:280px;width:calc(100% - 280px);min-height:100vh}.topbar{position:sticky;top:0;z-index:30;background:white;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 4px 15px rgba(16,32,51,.06)}.topbar h1{margin:0;color:var(--primary);font-size:24px}.topbar .sub{color:var(--muted);font-size:14px;margin-top:3px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start}.btn{border:1px solid var(--line);background:white;color:var(--text);padding:9px 12px;border-radius:12px;cursor:pointer;font-weight:700}.btn.primary{background:var(--primary);border-color:var(--primary);color:white}.btn.green{background:var(--green);border-color:var(--green);color:white}.btn.red{background:var(--red);border-color:var(--red);color:white}.btn.dark{background:var(--dark);border-color:var(--dark);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}
+.content{padding:22px}.screen{display:none}.screen.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 18px rgba(16,32,51,.06);padding:18px;margin-bottom:18px}.grid{display:grid;gap:16px}.kpiGrid{grid-template-columns:repeat(4,minmax(160px,1fr))}.kpiCard{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(16,32,51,.06);position:relative;overflow:hidden}.kpiCard::before{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:var(--primary)}.kpiCard.orange::before{background:var(--orange)}.kpiCard.green::before{background:var(--green)}.kpiCard.red::before{background:var(--red)}.kpiCard.purple::before{background:var(--purple)}.kpiLabel{color:var(--muted);font-weight:700}.kpiValue{font-size:34px;font-weight:900;color:var(--primary);margin-top:8px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}.filters label{font-size:13px;color:var(--muted);font-weight:700}.filters input,.filters select{padding:8px;border:1px solid var(--line);border-radius:10px;background:white;min-width:130px}
+table{width:100%;border-collapse:collapse;background:white}th,td{border:1px solid var(--line);padding:9px;text-align:center;vertical-align:middle;font-size:14px}th{background:#eef3f8;color:#0b2f63;font-weight:900;position:sticky;top:0;z-index:1}.tableWrap{overflow:auto;max-height:65vh;border:1px solid var(--line);border-radius:16px}.pill{display:inline-block;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:800;background:#eef2ff;color:#1e40af}.pill.green{background:#dcfce7;color:#166534}.pill.orange{background:#ffedd5;color:#9a3412}.pill.red{background:#fee2e2;color:#991b1b}.pill.gray{background:#f3f4f6;color:#374151}.pill.purple{background:#ede9fe;color:#5b21b6}
+#ganttChart{min-height:560px;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:12px}.formGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.formGrid .full{grid-column:1/3}dialog{border:none;border-radius:22px;max-width:860px;width:95%;box-shadow:0 30px 80px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(0,0,0,.45)}dialog h3{margin:0 0 14px;color:var(--primary);font-size:24px}dialog label{font-size:13px;color:var(--muted);font-weight:800}dialog input,dialog select,dialog textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:5px}dialog textarea{min-height:72px}.row{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:14px}.reportBox{white-space:pre-wrap;line-height:1.85;background:#fbfdff;border:1px solid var(--line);border-radius:16px;padding:16px}.monthBox{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.monthItem{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fbfdff}.settingsGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.settingsGrid input{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px}.footerNote{color:var(--muted);font-size:13px;margin-top:12px}.viewOnlyNotice{display:none;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:14px;padding:12px;margin-bottom:16px;font-weight:800}body.guest .adminOnly{display:none!important}body.guest .viewOnlyNotice{display:block}
+
+.reportCards{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px;margin:14px 0}
+.reportCard{border:1px solid var(--line);border-radius:16px;background:white;padding:14px;box-shadow:0 3px 14px rgba(16,32,51,.06)}
+.reportCard b{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+.reportCard span{font-size:28px;font-weight:900;color:var(--primary)}
+.reportSection{margin:16px 0;border:1px solid var(--line);border-radius:18px;background:white;overflow:hidden}
+.reportSection h4{margin:0;padding:12px 14px;background:#eef3f8;color:#0b2f63}
+.reportSection .inner{padding:14px}
+.reportTable{width:100%;border-collapse:collapse}
+.reportTable th,.reportTable td{border:1px solid var(--line);padding:8px;text-align:center}
+.reportTable th{background:#f5f8fc}
+
+
+.reportToolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.reportBtn{border:1px solid var(--line);background:white;color:#0b2f63;padding:11px 16px;border-radius:14px;cursor:pointer;font-weight:900;box-shadow:0 3px 10px rgba(16,32,51,.05)}
+.reportBtn.active{background:linear-gradient(135deg,#0b63b6,#2563eb);border-color:#0b63b6;color:white;box-shadow:0 8px 22px rgba(11,99,182,.24)}
+.reportHeaderPro{background:linear-gradient(135deg,#0b2f63,#0b63b6);color:white;border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 10px 28px rgba(16,32,51,.16)}
+.reportHeaderPro h3{margin:0 0 8px;font-size:24px;color:white}
+.reportHeaderPro p{margin:0;line-height:1.8;opacity:.95}
+.reportGridPro{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px;margin:14px 0}
+.reportMetricPro{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 4px 18px rgba(16,32,51,.08);position:relative;overflow:hidden}
+.reportMetricPro::before{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:#0b63b6}
+.reportMetricPro.red::before{background:#dc2626}.reportMetricPro.green::before{background:#16a34a}.reportMetricPro.orange::before{background:#f97316}.reportMetricPro.purple::before{background:#7c3aed}
+.reportMetricPro b{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
+.reportMetricPro span{font-size:30px;font-weight:900;color:#0b2f63}
+.reportPanelPro{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:16px 0;box-shadow:0 4px 18px rgba(16,32,51,.07)}
+.reportPanelPro h4{margin:0;padding:14px 18px;background:#eef3f8;color:#0b2f63;font-size:18px}
+.reportPanelPro .inner{padding:16px}
+.reportTablePro{width:100%;border-collapse:collapse}
+.reportTablePro th,.reportTablePro td{border:1px solid var(--line);padding:10px;text-align:center;vertical-align:middle}
+.reportTablePro th{background:#f5f8fc;color:#0b2f63}
+.reportFooterPro{margin-top:18px;background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;color:#0b2f63;font-weight:900}
+.systemFooter{position:fixed;left:18px;bottom:10px;color:#0b2f63;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;z-index:20;box-shadow:0 3px 14px rgba(16,32,51,.08)}
+.termsOverlay{position:fixed;inset:0;background:linear-gradient(135deg,#0b2f63,#0b63b6);z-index:9998;display:none;align-items:center;justify-content:center;padding:22px;overflow:auto}
+.termsCard{width:min(980px,96vw);max-height:92vh;background:white;border-radius:28px;box-shadow:0 28px 80px rgba(0,0,0,.38);display:flex;flex-direction:column;overflow:hidden}
+.termsHead{background:linear-gradient(135deg,#0b2f63,#0b63b6);color:white;padding:22px 26px}
+.termsHead h2{margin:0;font-size:26px}.termsHead p{margin:8px 0 0;line-height:1.7;opacity:.94}
+.termsBody{padding:24px;overflow:auto;line-height:1.9;max-height:58vh;border-bottom:1px solid var(--line)}
+.termsBody h3{color:#0b2f63;margin-top:22px}.termsBody p{margin:0 0 12px}
+.termsActions{padding:16px 24px;background:#f8fafc;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.termsCheck{font-weight:900;color:#0b2f63}
+.blockOverlay{position:fixed;inset:0;background:#111827;color:white;z-index:99999;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+.blockBox{max-width:760px;background:#1f2937;border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:34px;box-shadow:0 28px 80px rgba(0,0,0,.45)}
+.blockBox h2{font-size:30px;margin:0 0 12px;color:#fca5a5}.blockBox p{font-size:18px;line-height:1.8}
+.copyrightLine{margin-top:12px;text-align:center;color:#0b2f63;font-weight:900}
+
+/* הדפסה מקצועית לפי המסך הפעיל בלבד */
+.printHeaderOnly{display:none}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  html,body{background:#fff!important;color:#000!important;font-family:David, Arial, Helvetica, sans-serif!important}
+  .sidebar,.topbar,.filters,.adminOnly,.noPrint,.systemFooter,.loginOverlay,.termsOverlay,.blockOverlay{display:none!important}
+  .main{margin:0!important;width:100%!important}
+  .content{padding:0!important}
+  .screen{display:none!important}
+  .screen.printTarget{display:block!important}
+  .screen.printTarget .card{display:block!important;box-shadow:none!important;border:1px solid #b9c3d0!important;border-radius:8px!important;margin:0 0 8px!important;padding:10px!important;page-break-inside:auto!important}
+  .printHeaderOnly{display:block!important;text-align:center;margin-bottom:10px;border-bottom:2px solid #0b2f63;padding-bottom:8px}
+  .printHeaderOnly h1{font-size:20px;margin:0;color:#0b2f63}
+  .printHeaderOnly p{font-size:12px;margin:4px 0 0;color:#0b2f63;font-weight:700}
+  table{width:100%!important;border-collapse:collapse!important;font-size:10px!important;page-break-inside:auto!important}
+  th,td{border:1px solid #9ca3af!important;padding:4px!important;text-align:center!important;vertical-align:middle!important}
+  th{background:#e5eef8!important;color:#0b2f63!important}
+  .tableWrap{max-height:none!important;overflow:visible!important;border:none!important}
+  #ganttChart{min-height:520px!important;border:1px solid #9ca3af!important;border-radius:0!important;padding:0!important;overflow:visible!important}
+  .reportGridPro,.kpiGrid{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+  .reportMetricPro,.kpiCard{box-shadow:none!important;border:1px solid #9ca3af!important;padding:8px!important}
+  .reportMetricPro span,.kpiValue{font-size:20px!important}
+  .reportHeaderPro{box-shadow:none!important;border-radius:8px!important;padding:10px!important}
+  .reportPanelPro{box-shadow:none!important;border-radius:8px!important}
+  body::after{content:"© אמנה שלבי • מערכת גאנט חינוך חברתי יוצר PRO • בית ספר טכנולוגי שגב שלום";display:block;text-align:center;margin-top:10px;font-weight:900;color:#0b2f63;font-size:11px}
+}
+
+@media print{
+  .systemFooter{position:static;border:none;box-shadow:none;text-align:center;margin-top:16px}
+  body::after{content:"© אמנה שלבי • מערכת גאנט חינוך חברתי יוצר PRO • בית ספר טכנולוגי שגב שלום";display:block;text-align:center;margin-top:18px;font-weight:900;color:#0b2f63}
+}
+
+@media(max-width:1000px){.sidebar{width:240px}.main{margin-right:240px;width:calc(100% - 240px)}.kpiGrid{grid-template-columns:repeat(2,1fr)}.monthBox{grid-template-columns:1fr}}@media(max-width:760px){.layout{display:block}.sidebar{position:relative;width:100%;height:auto}.main{margin-right:0;width:100%}.kpiGrid{grid-template-columns:1fr}.formGrid,.settingsGrid{grid-template-columns:1fr}.formGrid .full{grid-column:auto}.topbar{display:block}}@media print{.sidebar,.topbar,.filters,.adminOnly,.noPrint{display:none!important}.main{margin:0;width:100%}.content{padding:0}.screen{display:block}.card{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}}
+</style>
+
+<script>
+/* גרסה עברית בלבד: ניקוי הגדרות שפה ישנות כדי למנוע ערבוב */
+try {
+  localStorage.removeItem('segevGanttLang');
+  localStorage.removeItem('segevLang');
+  localStorage.removeItem('segevGanttLangClean');
+} catch(e) {}
+document.documentElement.lang = 'he';
+document.documentElement.dir = 'rtl';
+</script>
+
+</head>
+<body>
+<div class="loginOverlay" id="loginOverlay"><div class="loginCard"><div class="loginHero"><h1>מערכת גאנט חינוך חברתי יוצר PRO</h1><p>בית ספר טכנולוגי שגב שלום<br>אמנה שלבי • תכנית עבודה חברתית תשפ״ז</p></div><div class="loginBody"><label>סוג כניסה</label><select id="loginMode"><option value="admin">רכזת / מנהל • עריכה מלאה</option><option value="guest">אורח • צפייה בלבד</option></select><label>שם משתמש</label><input id="loginUser" placeholder="שם משתמש"><label>סיסמה</label><input id="loginPass" type="password" placeholder="סיסמה"><div class="loginMsg" id="loginMsg"></div><div class="loginActions"><button class="btn primary" id="loginBtn">כניסה</button><button class="btn dark" id="guestBtn">כניסה כאורח</button></div></div></div></div>
+
+<div class="termsOverlay" id="termsOverlay">
+  <div class="termsCard">
+    <div class="termsHead">
+      <h2>תקנון ותנאי שימוש במערכת</h2>
+      <p>מערכת גאנט חינוך חברתי יוצר PRO • בית ספר טכנולוגי שגב שלום • בעלת המערכת: <b>אמנה שלבי</b></p>
+    </div>
+    <div class="termsBody" id="termsBody">
+      <h3>1. מבוא והצהרת שימוש</h3>
+      <p>מערכת זו נועדה לשימוש פנים בית ספרי בלבד, לצורך תכנון, ניהול, מעקב, בקרה, תיעוד והפקת לקחים במסגרת תכנית העבודה החברתית של בית ספר טכנולוגי שגב שלום. השימוש במערכת מותנה בקריאה מלאה של תקנון זה, בהבנתו ובאישור מפורש של המשתמש.</p>
+      <h3>2. בעלות וזכויות יוצרים</h3>
+      <p>כל הזכויות במבנה המערכת, בתכנים, בטבלאות, בלוחות הגאנט, בדוחות, במדדי הבקרה, בממשקים ובכל רכיב תכנוני או עיצובי שמופיע במערכת, שייכות לבעלת המערכת <b>אמנה שלבי</b>, אלא אם נמסר אחרת בכתב. אין להעתיק, לשכפל, להפיץ, לשתף, למסור, להעביר, לפרסם, להדפיס או להשתמש בחלק כלשהו מהמערכת, מתכניה או ממסכיה, ללא אישור מראש ובכתב מבעלת המערכת.</p>
+      <h3>3. שימוש פנים בית ספרי בלבד</h3>
+      <p>המשתמש מתחייב להשתמש במערכת ובנתונים המוזנים בה אך ורק לצרכים מקצועיים, חינוכיים, ארגוניים ופדגוגיים של בית הספר. חל איסור להשתמש במערכת לצרכים פרטיים, מסחריים, חיצוניים, פוליטיים, פרסומיים או לכל מטרה שאינה קשורה ישירות לעבודה החינוכית הפנימית של בית הספר.</p>
+      <h3>4. שמירת סודיות ופרטיות</h3>
+      <p>המשתמש מתחייב לשמור בסודיות מלאה כל מידע הנחשף אליו במסגרת השימוש במערכת, לרבות נתוני תלמידים, צוות, בוגרים, הורים, מעסיקים, שותפים, פעילויות, דוחות, מדדים, תוצרים, הערות, קישורים ועדויות ביצוע. אין למסור מידע זה לגורם שאינו מוסמך לכך.</p>
+      <h3>5. אחריות המשתמש לנתונים</h3>
+      <p>המשתמש אחראי להזין נתונים מדויקים, ענייניים, מקצועיים ורלוונטיים בלבד. אין להזין מידע פוגעני, לא מאומת, אישי יתר על המידה, או כזה שאינו נחוץ למטרות הבקרה והניהול של התכנית. המשתמש מתחייב לבצע שמירה, גיבוי וייצוא נתונים בזהירות ובאחריות.</p>
+      <h3>6. איסור העתקה, הדפסה והפצה ללא אישור</h3>
+      <p>חל איסור להעתיק, לצלם מסך, להדפיס, להפיץ, להעביר או לשתף חלקים מהמערכת, לרבות דוחות, טבלאות, מסכי גאנט, מסכי KPI, הגדרות, קוד מקור, עיצוב או תוצרים, ללא אישור מפורש מראש ובכתב מבעלת המערכת <b>אמנה שלבי</b>.</p>
+      <h3>7. הרשאות וגישה</h3>
+      <p>כניסה במצב עריכה מלאה מיועדת אך ורק למשתמשים שקיבלו הרשאה לכך. המשתמש מתחייב שלא להעביר שם משתמש או סיסמה לגורם אחר, שלא לאפשר שימוש בהרשאותיו, ושלא לבצע פעולות בשם משתמש אחר. מצב אורח מיועד לצפייה בלבד ואינו מקנה הרשאה לעריכה, שמירה, ייבוא, איפוס או שינוי נתונים.</p>
+      <h3>8. גיבוי, שמירה והפקת דוחות</h3>
+      <p>המערכת שומרת נתונים באופן מקומי בדפדפן, ולכן המשתמש אחראי לבצע גיבוי תקופתי באמצעות ייצוא JSON או Excel. הפקת דוחות והדפסות תיעשה לצרכים פנימיים בלבד, תוך שמירה על זכויות היוצרים ועל פרטיות המידע.</p>
+      <h3>9. הגבלת אחריות</h3>
+      <p>המערכת משמשת כלי עזר ניהולי, פדגוגי וארגוני. אין לראות בה תחליף לשיקול דעת מקצועי של הנהלת בית הספר, רכזת החינוך החברתי, המחנכים או בעלי התפקידים. המשתמש אחראי לבדוק את נכונות הנתונים והדוחות לפני שימוש רשמי בהם.</p>
+      <h3>10. אישור והתחייבות</h3>
+      <p>סימון תיבת האישור מהווה הצהרה כי המשתמש קרא את התקנון במלואו, הבין את תוכנו, מסכים לכל תנאיו, ומתחייב לפעול לפיהם. אי הסכמה לתנאי התקנון תביא ליציאה מהמערכת ולאי מתן הרשאת שימוש.</p>
+    </div>
+    <div class="termsActions">
+      <label class="termsCheck"><input type="checkbox" id="termsCheck" disabled> קראתי והבנתי את התקנון ואני מתחייב/ת לפעול בהתאם לתנאיו</label>
+      <div>
+        <button class="btn red" id="termsCancel" style="display:none">ביטול ויציאה</button>
+        <button class="btn primary" id="termsContinue" style="display:none">המשך למערכת</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="blockOverlay" id="blockOverlay">
+  <div class="blockBox">
+    <h2>הגישה למערכת הופסקה</h2>
+    <p>בחרת לבטל או שלא לאשר את תנאי השימוש והתקנון. בהתאם לכך, הוצאת מהמערכת ולא ניתן להמשיך להשתמש בה ללא אישור התקנון.</p>
+    <button class="btn primary" onclick="location.reload()">חזרה למסך הכניסה</button>
+  </div>
+</div>
+
+<div class="app" id="app"><div class="layout"><aside class="sidebar"><div class="brand"><h2 id="brandTitle">גאנט PRO</h2><p id="brandSub">בית ספר טכנולוגי שגב שלום<br>אמנה שלבי</p></div><button class="navBtn active" data-screen="home">🏠 מסך ראשי</button><button class="navBtn" data-screen="dashboard">📊 Dashboard</button><button class="navBtn" data-screen="gantt">🗓 לוח גאנט</button><button class="navBtn" data-screen="activities">📋 פעילויות</button><button class="navBtn" data-screen="kpi">🎯 KPI ומדדים</button><button class="navBtn" data-screen="monthly">📅 תכנית חודשית</button><button class="navBtn" data-screen="evidence">📁 עדויות ביצוע</button><button class="navBtn" data-screen="reports">📑 דוחות</button><button class="navBtn" data-screen="settings">⚙️ הגדרות</button><button class="navBtn" data-screen="backup">💾 גיבוי וייצוא</button></aside>
+<main class="main"><div class="topbar"><div><h1 id="pageTitle">מסך ראשי</h1><div class="sub" id="pageSub">מערכת ניהול גאנט, פעילויות, KPI, דוחות ובקרה • © אמנה שלבי</div></div><div class="toolbar"><button class="btn primary adminOnly" id="quickAdd">➕ הוסף פעילות</button><button class="btn green" id="quickSave">💾 שמירה</button><button class="btn" id="quickExport">📊 Excel</button><button class="btn" id="quickPrint">🖨️ הדפסה</button><button class="btn red" id="logoutBtn">התנתקות</button></div></div>
+<div class="content"><div class="viewOnlyNotice">מצב צפייה בלבד: נכנסת כאורח. עריכה, שמירה, ייבוא ואיפוס חסומים.</div>
+<section class="screen active" id="screen-home"><div class="card"><h2>מערכת גאנט חינוך חברתי יוצר PRO</h2><p>המערכת מרכזת את תכנית העבודה החברתית לשנת תשפ״ז סביב ארבעה צירי פעולה: תמונת עתיד, מעורבות תלמידים, תיקון עולם ובקרה. ניתן לערוך פעילויות, לנהל KPI, להפיק דוחות, להדפיס, לייצא ל Excel ולשמור גיבויים.</p></div><div class="grid kpiGrid" id="homeCards"></div><div class="card"><h3>פעולות קרובות</h3><div class="tableWrap"><table id="upcomingTable"><thead><tr><th>קוד</th><th>תחום</th><th>פעולה</th><th>התחלה</th><th>סיום</th><th>סטטוס</th><th>אחראי</th></tr></thead><tbody></tbody></table></div></div></section>
+<section class="screen" id="screen-dashboard"><div class="grid kpiGrid" id="dashCards"></div><div class="card"><h3>פילוח לפי תחום</h3><div class="tableWrap"><table id="domainSummary"><thead><tr><th>תחום</th><th>סך פעילויות</th><th>בתכנון</th><th>בתהליך</th><th>הושלם</th><th>באיחור</th><th>ממוצע התקדמות</th></tr></thead><tbody></tbody></table></div></div></section>
+<section class="screen" id="screen-gantt"><div class="card"><div class="filters" id="filters"><label>תחום<select id="filterDomain"><option value="all">הכל</option></select></label><label>סטטוס<select id="filterStatus"><option value="all">הכל</option></select></label><label>אחראי<input id="filterOwner" placeholder="חיפוש אחראי"></label><label>חיפוש<input id="filterText" placeholder="פעולה / פירוט"></label><label>מתאריך<input type="date" id="filterFrom"></label><label>עד תאריך<input type="date" id="filterTo"></label><button class="btn" id="clearFilters">ניקוי</button><button class="btn" id="viewDay">יום</button><button class="btn" id="viewWeek">שבוע</button><button class="btn" id="viewMonth">חודש</button></div><div id="ganttChart">טוען תרשים...</div></div></section>
+<section class="screen" id="screen-activities"><div class="card"><div class="toolbar noPrint"><button class="btn primary adminOnly" id="addTaskBtn">➕ הוסף פעילות</button><button class="btn" onclick="exportActivities()">📊 ייצוא פעילויות</button><button class="btn" onclick="printSection('screen-activities')">🖨️ הדפסה</button></div></div><div class="card"><div class="tableWrap"><table id="taskTable"><thead><tr><th>#</th><th>קוד</th><th>תחום</th><th>פעולה</th><th>שכבה</th><th>מגמה</th><th>אחראי</th><th>התחלה</th><th>סיום</th><th>סטטוס</th><th>התקדמות</th><th>תוצר</th><th>כלי בקרה</th><th class="adminOnly">פעולות</th></tr></thead><tbody></tbody></table></div></div></section>
+<section class="screen" id="screen-kpi"><div class="card"><div class="toolbar noPrint"><button class="btn primary adminOnly" id="addKpiBtn">➕ הוסף KPI</button><button class="btn" onclick="exportKpis()">📊 ייצוא KPI</button><button class="btn" onclick="printSection('screen-kpi')">🖨️ הדפסה</button></div></div><div class="card"><div class="tableWrap"><table id="kpiTable"><thead><tr><th>#</th><th>תחום</th><th>מדד</th><th>יעד</th><th>ביצוע בפועל</th><th>פער</th><th>יחידה</th><th>פעילות מקושרת</th><th>כלי מדידה</th><th>סטטוס</th><th class="adminOnly">פעולות</th></tr></thead><tbody></tbody></table></div></div></section>
+<section class="screen" id="screen-monthly"><div class="card"><h3>תכנית חודשית</h3><div class="filters"><label>בחר חודש<select id="monthSelect"></select></label><button class="btn" onclick="printSection('screen-monthly')">🖨️ הדפסה</button></div><div class="monthBox" id="monthPlan"></div></div></section>
+<section class="screen" id="screen-evidence"><div class="card"><h3>עדויות ביצוע וכלי בקרה</h3><p>מסך זה מרכז את התוצרים וכלי הבקרה שהוגדרו לכל פעילות. ניתן לערוך אותם מתוך מסך הפעילויות.</p><div class="tableWrap"><table id="evidenceTable"><thead><tr><th>קוד</th><th>פעולה</th><th>תוצר נדרש</th><th>כלי בקרה ועדות ביצוע</th><th>אחראי</th><th>סטטוס</th></tr></thead><tbody></tbody></table></div></div></section>
+<section class="screen" id="screen-reports"><div class="card"><h3>דוחות אוטומטיים</h3><div class="reportToolbar noPrint">
+  <button class="reportBtn active" data-report="management" onclick="buildReport('management',this)">דוח הנהלה</button>
+  <button class="reportBtn" data-report="quarter" onclick="buildReport('quarter',this)">דוח רבעוני</button>
+  <button class="reportBtn" data-report="delays" onclick="buildReport('delays',this)">דוח חריגים ואיחורים</button>
+  <button class="reportBtn" data-report="domain" onclick="buildReport('domain',this)">דוח לפי תחום</button>
+  <button class="btn" onclick="copyReport()">📋 העתק</button>
+  <button class="btn" onclick="downloadReport()">⬇️ הורד TXT</button>
+  <button class="btn" onclick="printSection('screen-reports')">🖨️ הדפס</button>
+</div><div class="reportBox" id="reportBox">בחר סוג דוח להצגה.</div></div></section>
+<section class="screen" id="screen-settings"><div class="card"><h3>הגדרות מערכת</h3><div class="settingsGrid"><label>שם בית הספר<input id="setSchool"></label><label>שם הרכזת<input id="setCoordinator"></label><label>כותרת מערכת<input id="setTitle"></label><label>שנת לימודים<input id="setYear"></label><label>תחילת שנה<input type="date" id="setStart"></label><label>סיום שנה<input type="date" id="setEnd"></label></div>
+            <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
+            <h3>ניהול משתמש והרשאות</h3>
+            <p class="footerNote">פרטי ההתחברות אינם מוצגים במסך הכניסה. ניתן לשנות או להוסיף משתמשים כאן בלבד במצב עריכה מלאה.</p>
+            <div class="settingsGrid">
+              <label>שם משתמש ראשי<input id="setAdminUser" autocomplete="off"></label>
+              <label>שם משתמש נוסף<input id="setAltUser" autocomplete="off"></label>
+              <label>סיסמה חדשה<input id="setPassword" type="password" autocomplete="new-password"></label>
+              <label>אימות סיסמה<input id="setPassword2" type="password" autocomplete="new-password"></label>
+            </div>
+            <div class="row"><button class="btn primary adminOnly" onclick="saveSettings()">שמירת הגדרות והרשאות</button></div><p class="footerNote">הגדרות נשמרות בדפדפן באמצעות localStorage.</p></div></section>
+<section class="screen" id="screen-backup"><div class="card"><h3>גיבוי, ייצוא וייבוא</h3><div class="toolbar"><button class="btn green" onclick="exportAllExcel()">📊 ייצוא מלא ל Excel</button><button class="btn" onclick="exportJson()">📤 ייצוא JSON</button><label class="btn adminOnly">📥 ייבוא JSON<input id="importJson" type="file" accept="application/json" style="display:none"></label><button class="btn" onclick="printCurrentScreen()">🖨️ הדפסת מסך נוכחי</button><button class="btn red adminOnly" onclick="resetData()">♻️ איפוס נתונים</button></div></div></section>
+</div></main></div></div>
+<dialog id="taskDlg"><form method="dialog"><h3>עריכת פעילות</h3><div class="formGrid"><label>קוד<input id="tId"></label><label>תחום<select id="tDomain"></select></label><label class="full">פעולה<input id="tAction"></label><label class="full">פירוט ביצוע<textarea id="tDetails"></textarea></label><label>שכבת יעד<select id="tTarget"></select></label><label>מגמה<select id="tMajor"></select></label><label>אחראי מוביל<input id="tOwner"></label><label>שותפים<input id="tPartners"></label><label>תאריך התחלה<input type="date" id="tStart"></label><label>תאריך סיום<input type="date" id="tEnd"></label><label>סטטוס<select id="tStatus"></select></label><label>התקדמות %<input type="number" id="tProgress" min="0" max="100"></label><label>תוצר נדרש<input id="tProduct"></label><label>כלי בקרה ועדות ביצוע<input id="tEvidence"></label><label class="full">תלות<input id="tDependencies"></label></div><div class="row"><button class="btn red adminOnly" type="button" id="deleteTaskBtn">מחיקה</button><div style="flex:1"></div><button class="btn" type="button" onclick="closeDialog('taskDlg')">ביטול</button><button class="btn primary adminOnly" id="saveTaskBtn">שמירה</button></div></form></dialog>
+<dialog id="kpiDlg"><form method="dialog"><h3>עריכת KPI</h3><div class="formGrid"><label>קוד<input id="kId"></label><label>תחום<select id="kDomain"></select></label><label class="full">מדד<input id="kMetric"></label><label>יעד<input type="number" id="kTarget"></label><label>ביצוע בפועל<input type="number" id="kActual"></label><label>יחידה<input id="kUnit"></label><label>פעילות מקושרת<input id="kLinked"></label><label>סטטוס<select id="kStatus"></select></label><label class="full">כלי מדידה<input id="kTool"></label><label class="full">הערות<input id="kNote"></label></div><div class="row"><button class="btn red adminOnly" type="button" id="deleteKpiBtn">מחיקה</button><div style="flex:1"></div><button class="btn" type="button" onclick="closeDialog('kpiDlg')">ביטול</button><button class="btn primary adminOnly" id="saveKpiBtn">שמירה</button></div></form></dialog>
+<script>
+google.charts.load('current',{packages:['timeline']});
+const DEFAULT_DATA = {"settings": {"school": "בית ספר טכנולוגי שגב שלום", "coordinator": "אמנה שלבי", "title": "מערכת גאנט חינוך חברתי יוצר PRO", "year": "תשפ״ז", "start": "2026-09-01", "end": "2027-06-30", "adminUser": "Amana", "altUser": "אמנה", "password": "admin2026"}, "tasks": [{"id": "A1", "domain": "תמונת עתיד", "action": "מיפוי חלומות וחוזקות לכל תלמיד", "details": "טופס אישי דיגיטלי, שיחת מחנך ראשונית ותיעוד חוזקות, חלומות, חסמים ותמונת עתיד.", "start": "2026-09-01", "end": "2026-09-30", "status": "בתכנון", "progress": 0, "owner": "מחנכים ורכזת חינוך חברתי", "partners": "יועצת, תלמידים, הנהלה", "target": "כלל בית הספר", "major": "כלל המגמות", "product": "טפסי מיפוי ושיחות מתועדות", "evidence": "טופס דיגיטלי, טבלת מעקב, דוח פתיחה", "dependencies": ""}, {"id": "A2", "domain": "תמונת עתיד", "action": "שיחות מחנך אישיות סביב תמונת עתיד", "details": "שיחות פתיחה, אמצע וסיכום שנה סביב חלומות, חוזקות והתקדמות אישית.", "start": "2026-09-10", "end": "2027-05-31", "status": "בתכנון", "progress": 0, "owner": "מחנכים", "partners": "רכזת חינוך חברתי, יועצת", "target": "כלל התלמידים", "major": "כלל המגמות", "product": "תיעוד שיחות אישי", "evidence": "טופס שיחה, דוח מחנך", "dependencies": "A1"}, {"id": "A3", "domain": "תמונת עתיד", "action": "הקמת מערך בוגרים ומאגר דיגיטלי", "details": "איסוף פרטי בוגרים לפי מגמה, שנת סיום, תחום עיסוק ונכונות להשתתפות.", "start": "2026-09-15", "end": "2027-03-31", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי", "partners": "הנהלה, רכזי מגמות, בוגרים", "target": "בוגרי בית הספר ותלמידי י עד י״ב", "major": "מיזוג אוויר, חשמל, אוטוטרוניקה", "product": "מאגר בוגרים דיגיטלי", "evidence": "קובץ מאגר, רשימת קשר, דוח התקדמות", "dependencies": ""}, {"id": "A4", "domain": "תמונת עתיד", "action": "פאנל בוגרים לפי מגמות", "details": "מפגש תלמידים עם בוגרי מיזוג אוויר, חשמל ואוטוטרוניקה.", "start": "2026-11-01", "end": "2026-11-30", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי ורכזי מגמות", "partners": "בוגרים, מחנכים, מעסיקים", "target": "י, י״א, י״ב", "major": "כלל המגמות", "product": "פאנל בוגרים מתועד", "evidence": "רשימת נוכחות, תמונות, משוב תלמידים", "dependencies": "A3"}, {"id": "A5", "domain": "תמונת עתיד", "action": "קיר בוגרים וסיפורי הצלחה", "details": "הנכחת סיפורי הצלחה במרחב בית ספרי ודיגיטלי.", "start": "2027-01-01", "end": "2027-05-31", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי", "partners": "ועדת תקשורת, בוגרים, הנהלה", "target": "כלל בית הספר", "major": "כלל המגמות", "product": "קיר בוגרים ופרסומים תקופתיים", "evidence": "תמונות, קישורים, תיעוד פרסומים", "dependencies": "A3"}, {"id": "A6", "domain": "תמונת עתיד", "action": "סדנת ראיון עבודה והצגה עצמית", "details": "תרגול הצגה עצמית, שיחה עם מעסיק, עמידה בזמנים ושפת גוף.", "start": "2027-02-01", "end": "2027-02-28", "status": "בתכנון", "progress": 0, "owner": "יועצת ורכזת חינוך חברתי", "partners": "מחנכים, מעסיקים, רכזי מגמות", "target": "י״א וי״ב", "major": "כלל המגמות", "product": "משוב אישי לכל תלמיד", "evidence": "טופס סימולציה, דוח סדנה", "dependencies": ""}, {"id": "A7", "domain": "תמונת עתיד", "action": "סיורים מקצועיים ומפגש מעסיקים", "details": "סיורים במקומות עבודה רלוונטיים וחיבור למגמות ולתעסוקה.", "start": "2026-12-01", "end": "2027-05-15", "status": "בתכנון", "progress": 0, "owner": "רכזי מגמות", "partners": "מעסיקים, מחנכים, רכזת חינוך חברתי", "target": "י״א וי״ב", "major": "מיזוג אוויר, חשמל, אוטוטרוניקה", "product": "דוחות סיור והכוון", "evidence": "רשימת נוכחות, תמונות, משוב", "dependencies": ""}, {"id": "A8", "domain": "תמונת עתיד", "action": "ריבוי תעודות והצגת אפשרויות המשך", "details": "קורסים קצרים ותעודות השתתפות לחיזוק מסוגלות ואופק תעסוקתי.", "start": "2027-01-15", "end": "2027-05-31", "status": "בתכנון", "progress": 0, "owner": "הנהלה ורכזי מגמות", "partners": "רכזת חינוך חברתי, מדריכים, מעסיקים", "target": "ט עד י״ב", "major": "כלל המגמות", "product": "תעודות השתתפות ותוצרים מקצועיים", "evidence": "רשימות משתתפים, תעודות, תמונות", "dependencies": ""}, {"id": "B1", "domain": "מעורבות", "action": "בחירות למועצת תלמידים", "details": "בחירות מסודרות ונציגות מכל שכבה ומגמה.", "start": "2026-09-05", "end": "2026-09-25", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי", "partners": "מחנכים, תלמידים, הנהלה", "target": "כלל בית הספר", "major": "כלל המגמות", "product": "מועצת תלמידים נבחרת", "evidence": "פרוטוקול בחירות, רשימת נציגים", "dependencies": ""}, {"id": "B2", "domain": "מעורבות", "action": "הקמת ועדות תלמידים וחלוקת תפקידים", "details": "ועדות קהילה, תקשורת, בוגרים, תיקון עולם, שייכות ואירועים.", "start": "2026-10-01", "end": "2026-10-31", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי", "partners": "מועצת תלמידים, מחנכים, יועצת", "target": "תלמידים מובילים מכל השכבות", "major": "כלל המגמות", "product": "ועדות פעילות ותפקידים מוגדרים", "evidence": "רשימות תפקידים, דוח ועדות", "dependencies": "B1"}, {"id": "B3", "domain": "מעורבות", "action": "יום קליטה וחונכות לתלמידי כיתה ט", "details": "תלמידי י״ב מלווים תלמידי ט בתחילת השנה.", "start": "2026-09-01", "end": "2026-09-20", "status": "בתכנון", "progress": 0, "owner": "מחנכי ט וי״ב", "partners": "רכזת חינוך חברתי, מועצת תלמידים", "target": "ט וי״ב", "major": "כלל המגמות", "product": "מפגש קליטה וחונכות", "evidence": "תמונות, רשימות נוכחות, משוב", "dependencies": ""}, {"id": "B4", "domain": "מעורבות", "action": "יום מורשת וזהות מקומית", "details": "פעילות סביב מורשת, זהות, מסורת, משפחה ושייכות.", "start": "2026-11-01", "end": "2026-11-30", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי", "partners": "מחנכים, תלמידים, הורים, קהילה", "target": "כלל בית הספר", "major": "כלל המגמות", "product": "יום מורשת ותוצרים כיתתיים", "evidence": "תמונות, תוצרים, משוב תלמידים", "dependencies": ""}, {"id": "B5", "domain": "מעורבות", "action": "יום השמן והזית", "details": "חיבור למסורת, תרבות מקומית, קהילה ומשפחה.", "start": "2026-12-01", "end": "2026-12-20", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי", "partners": "מחנכים, הורים, קהילה, תלמידים", "target": "כלל בית הספר", "major": "כלל המגמות", "product": "אירוע קהילתי מתועד", "evidence": "תמונות, רשימות נוכחות, תוצרי תלמידים", "dependencies": ""}, {"id": "B6", "domain": "מעורבות", "action": "חוגי חוסן וחוויה: סוסים ושחייה", "details": "חוגים לחיזוק ביטחון עצמי, התמדה, ויסות רגשי ואחריות.", "start": "2026-10-15", "end": "2027-05-31", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי", "partners": "מדריכים, מחנכים, יועצת, הנהלה", "target": "קבוצות תלמידים נבחרות", "major": "כלל המגמות", "product": "קבוצות חוג פעילות", "evidence": "רשימות נוכחות, דוח מדריך, משוב תלמידים", "dependencies": ""}, {"id": "B7", "domain": "מעורבות", "action": "מועדון הצלחות קטנות והוקרת תלמידים", "details": "הוקרה חודשית על שיפור, אחריות, התמדה ותרומה לקהילה.", "start": "2026-11-01", "end": "2027-06-10", "status": "בתכנון", "progress": 0, "owner": "מחנכים ורכזת חינוך חברתי", "partners": "הנהלה, מועצת תלמידים", "target": "כלל התלמידים", "major": "כלל המגמות", "product": "הוקרה חודשית", "evidence": "רשימת תלמידים, תמונות, פרסום בית ספרי", "dependencies": ""}, {"id": "B8", "domain": "מעורבות", "action": "פעילות רמדאן, משפחה וקהילה", "details": "פעילות סביב נתינה, משפחה, סובלנות וקהילה.", "start": "2027-03-01", "end": "2027-03-31", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי ומחנכים", "partners": "יועצת, תלמידים, הורים", "target": "כלל בית הספר", "major": "כלל המגמות", "product": "פעילות ערכית ושיח כיתתי", "evidence": "כרטיסיות שיח, תיעוד מחנכים, משוב", "dependencies": ""}, {"id": "B9", "domain": "מעורבות", "action": "מפגש קהילתי להצגת יוזמות ותוצרים", "details": "הצגת יוזמות תלמידים, תוצרי ועדות, תוצרים מקצועיים וסיפורי בוגרים.", "start": "2027-05-01", "end": "2027-05-31", "status": "בתכנון", "progress": 0, "owner": "הנהלה ורכזת חינוך חברתי", "partners": "מחנכים, רכזי מגמות, תלמידים, קהילה, בוגרים", "target": "כלל בית הספר והקהילה", "major": "כלל המגמות", "product": "אירוע קהילתי מסכם", "evidence": "תמונות, תכנית אירוע, משוב, דוח סיכום", "dependencies": "B2"}, {"id": "C1", "domain": "תיקון עולם", "action": "פתיחת שנת תיקון עולם ואחריות חברתית", "details": "שיעור פתיחה המציג את ציר הנתינה, האחריות והקהילה.", "start": "2026-09-10", "end": "2026-09-30", "status": "בתכנון", "progress": 0, "owner": "מחנכים ורכזת חינוך חברתי", "partners": "יועצת, תלמידים", "target": "כלל בית הספר", "major": "כלל המגמות", "product": "התחייבות כיתתית או תוצר פתיחה", "evidence": "תיעוד שיח, תוצרי תלמידים", "dependencies": ""}, {"id": "C2", "domain": "תיקון עולם", "action": "פעילות מניעה בנושא אלימות ואקלים חברתי", "details": "שיח מניעתי ופעילות שכבתית לחיזוק אקלים בטוח ומכבד.", "start": "2026-10-01", "end": "2026-10-31", "status": "בתכנון", "progress": 0, "owner": "יועצת ורכזת חינוך חברתי", "partners": "מחנכים, הנהלה, תלמידים", "target": "כלל בית הספר", "major": "כלל המגמות", "product": "פעילות מניעה ותוצר הסברה", "evidence": "תמונות, דוח פעילות, משוב", "dependencies": ""}, {"id": "C3", "domain": "תיקון עולם", "action": "פעילות מניעה בנושא עישון, סמים ואלכוהול", "details": "תהליך סביב אחריות אישית, לחץ חברתי ומניעת התנהגויות סיכון.", "start": "2026-11-01", "end": "2026-11-30", "status": "בתכנון", "progress": 0, "owner": "יועצת ומחנכים", "partners": "רכזת חינוך חברתי, גורמי מקצוע", "target": "ט עד י״ב", "major": "כלל המגמות", "product": "פעילות מניעה ותוצר תלמידים", "evidence": "רשימת נוכחות, משוב, דוח מחנכים", "dependencies": ""}, {"id": "C4", "domain": "תיקון עולם", "action": "התנדבות בקהילה עם הכנה ועיבוד", "details": "פעילות נתינה קהילתית הכוללת הכנה, ביצוע, עיבוד רגשי ותיעוד.", "start": "2026-12-01", "end": "2027-04-30", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי ומחנכים", "partners": "קהילה, הורים, עמותות, תלמידים", "target": "כלל בית הספר", "major": "כלל המגמות", "product": "פעילויות נתינה מתועדות", "evidence": "טופסי הכנה ועיבוד, תמונות, דוח ביצוע", "dependencies": "C1"}, {"id": "C5", "domain": "תיקון עולם", "action": "טכנאים צעירים למען הקהילה", "details": "פעולה מקצועית מפוקחת בתחומי חשמל, מיזוג ואוטוטרוניקה.", "start": "2027-01-01", "end": "2027-03-31", "status": "בתכנון", "progress": 0, "owner": "רכזי מגמות", "partners": "רכזת חינוך חברתי, מחנכים, קהילה, מעסיקים", "target": "י״א וי״ב", "major": "חשמל, מיזוג אוויר, אוטוטרוניקה", "product": "פעולה מקצועית קהילתית", "evidence": "תיעוד לפני ואחרי, דוח ביצוע, תמונות", "dependencies": ""}, {"id": "C6", "domain": "תיקון עולם", "action": "בטיחות בבית ובחשמל", "details": "הסברה לקהילה בנושא שימוש בטוח בחשמל.", "start": "2027-01-15", "end": "2027-02-15", "status": "בתכנון", "progress": 0, "owner": "רכז מגמת חשמל", "partners": "תלמידי חשמל, רכזת חינוך חברתי", "target": "קהילה ותלמידים", "major": "חשמל", "product": "עלון או תחנות הסברה", "evidence": "תוצר הסברה, תמונות, משוב", "dependencies": "C5"}, {"id": "C7", "domain": "תיקון עולם", "action": "מזגן בטוח וחסכוני", "details": "הסברה בנושא ניקוי פילטרים, שימוש חסכוני ובטיחות בסיסית.", "start": "2027-02-01", "end": "2027-03-15", "status": "בתכנון", "progress": 0, "owner": "רכז מגמת מיזוג אוויר", "partners": "תלמידים, קהילה, רכזת חינוך חברתי", "target": "קהילה ותלמידים", "major": "מיזוג אוויר", "product": "פעילות הסברה מקצועית", "evidence": "תמונות, תוצר הסברה, דוח ביצוע", "dependencies": "C5"}, {"id": "C8", "domain": "תיקון עולם", "action": "רכב בטוח למשפחה", "details": "מודעות לבדיקות בסיסיות ברכב: לחץ אוויר, שמן, מים, אורות ובטיחות.", "start": "2027-02-15", "end": "2027-03-31", "status": "בתכנון", "progress": 0, "owner": "רכז מגמת אוטוטרוניקה", "partners": "תלמידים, קהילה, רכזת חינוך חברתי", "target": "קהילה ותלמידים", "major": "אוטוטרוניקה", "product": "יום בדיקות והסברה", "evidence": "רשימת משתתפים, תמונות, דוח ביצוע", "dependencies": "C5"}, {"id": "C9", "domain": "תיקון עולם", "action": "פרויקט PBL קהילתי ואנרגיה סולארית", "details": "למידה מבוססת פרויקט סביב צורך קהילתי, קיימות ואנרגיה סולארית.", "start": "2027-01-01", "end": "2027-05-15", "status": "בתכנון", "progress": 0, "owner": "רכזי מגמות", "partners": "מורים מקצועיים, רכזת חינוך חברתי, תלמידים", "target": "י עד י״ב", "major": "כלל המגמות", "product": "תוצר PBL קהילתי", "evidence": "תיק פרויקט, תמונות, רפלקציה, הצגה", "dependencies": ""}, {"id": "C10", "domain": "תיקון עולם", "action": "יום המעשים הטובים מקצועי", "details": "יום שיא המשלב נתינה עם יכולות מקצועיות של תלמידי המגמות.", "start": "2027-04-01", "end": "2027-04-30", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי ורכזי מגמות", "partners": "תלמידים, קהילה, הורים, עמותות", "target": "כלל בית הספר והקהילה", "major": "כלל המגמות", "product": "יום שיא מקצועי קהילתי", "evidence": "תמונות, רשימות נוכחות, דוח מסכם", "dependencies": "C4"}, {"id": "D1", "domain": "בקרה", "action": "דיגיטציה של נתוני המעקב והביצוע", "details": "תשתית דיגיטלית למעקב אחר השתתפות, שיחות, תוצרים, פעילויות, KPI ועדויות ביצוע.", "start": "2026-09-01", "end": "2026-10-31", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי והנהלה", "partners": "מחנכים, רכזי מגמות, איש מחשוב", "target": "צוות בית הספר", "major": "כלל המגמות", "product": "קובץ או מערכת מעקב", "evidence": "טבלת מעקב, Dashboard, דוחות", "dependencies": ""}, {"id": "D2", "domain": "בקרה", "action": "דוחות רבעוניים להנהלה", "details": "דוחות ביצוע, פערים, פעילויות באיחור, KPI, תוצרים והמלצות להמשך.", "start": "2026-12-01", "end": "2027-06-15", "status": "בתכנון", "progress": 0, "owner": "רכזת חינוך חברתי", "partners": "הנהלה, מחנכים, רכזי מגמות", "target": "הנהלה וצוות מוביל", "major": "כלל המגמות", "product": "דוחות רבעוניים", "evidence": "דוח PDF או Word, טבלת KPI, סיכום ישיבה", "dependencies": "D1"}, {"id": "D3", "domain": "בקרה", "action": "הערכת ביניים ועדכון תכנית העבודה", "details": "בדיקת התקדמות בשלושת הצירים ועדכון פעולות לפי נתוני ביצוע ומדדי הצלחה.", "start": "2027-01-15", "end": "2027-02-15", "status": "בתכנון", "progress": 0, "owner": "הנהלה ורכזת חינוך חברתי", "partners": "מחנכים, יועצת, רכזי מגמות", "target": "צוות מוביל", "major": "כלל המגמות", "product": "דוח ביניים והחלטות המשך", "evidence": "פרוטוקול, טבלת מדדים, המלצות", "dependencies": "D2"}, {"id": "D4", "domain": "בקרה", "action": "סיכום שנתי והמלצות לתשפ״ח", "details": "ריכוז נתוני ביצוע, מדדי הצלחה, עדויות ביצוע, הפקת לקחים והמלצות לשנה הבאה.", "start": "2027-06-01", "end": "2027-06-25", "status": "בתכנון", "progress": 0, "owner": "הנהלה ורכזת חינוך חברתי", "partners": "מחנכים, רכזי מגמות, יועצת, תלמידים", "target": "כלל המערכת", "major": "כלל המגמות", "product": "דוח סיכום שנתי", "evidence": "דוח מסכם, טבלת KPI, מצגת הנהלה", "dependencies": "D2"}], "kpis": [{"id": "K1", "domain": "תמונת עתיד", "metric": "מיפוי חלומות וחוזקות", "target": 90, "actual": 0, "unit": "%", "linked": "A1", "tool": "טופס דיגיטלי ושיחות מחנך", "status": "בתכנון", "note": ""}, {"id": "K2", "domain": "תמונת עתיד", "metric": "שיחות מחנך מתועדות", "target": 2, "actual": 0, "unit": "שיחות לתלמיד", "linked": "A2", "tool": "טבלת מעקב מחנכים", "status": "בתכנון", "note": ""}, {"id": "K3", "domain": "תמונת עתיד", "metric": "מאגר בוגרים פעיל", "target": 40, "actual": 0, "unit": "בוגרים", "linked": "A3", "tool": "מאגר דיגיטלי", "status": "בתכנון", "note": ""}, {"id": "K4", "domain": "תמונת עתיד", "metric": "מפגשי בוגרים והכוון", "target": 4, "actual": 0, "unit": "מפגשים", "linked": "A4", "tool": "רשימת נוכחות ומשוב", "status": "בתכנון", "note": ""}, {"id": "K5", "domain": "תמונת עתיד", "metric": "סיורים מקצועיים", "target": 2, "actual": 0, "unit": "סיורים", "linked": "A7", "tool": "דוח סיור ותמונות", "status": "בתכנון", "note": ""}, {"id": "K6", "domain": "מעורבות", "metric": "מועצת תלמידים פעילה", "target": 1, "actual": 0, "unit": "מועצה", "linked": "B1", "tool": "פרוטוקולים ותיעוד", "status": "בתכנון", "note": ""}, {"id": "K7", "domain": "מעורבות", "metric": "תלמידים בעלי תפקיד", "target": 30, "actual": 0, "unit": "תלמידים", "linked": "B2", "tool": "רשימת תפקידים", "status": "בתכנון", "note": ""}, {"id": "K8", "domain": "מעורבות", "metric": "פעילויות שייכות וזהות", "target": 4, "actual": 0, "unit": "פעילויות", "linked": "B4", "tool": "תיעוד, תמונות, משוב", "status": "בתכנון", "note": ""}, {"id": "K9", "domain": "מעורבות", "metric": "השתתפות בחוגים וחוויות", "target": 1, "actual": 0, "unit": "קבוצה פעילה", "linked": "B6", "tool": "רשימות נוכחות ודוח מדריך", "status": "בתכנון", "note": ""}, {"id": "K10", "domain": "תיקון עולם", "metric": "פעילויות התנדבות ונתינה", "target": 2, "actual": 0, "unit": "פעילויות", "linked": "C4", "tool": "טופסי הכנה ועיבוד", "status": "בתכנון", "note": ""}, {"id": "K11", "domain": "תיקון עולם", "metric": "פעילות מניעה ואקלים חברתי", "target": 2, "actual": 0, "unit": "פעילויות", "linked": "C2,C3", "tool": "תוצרי תלמידים ותיעוד", "status": "בתכנון", "note": ""}, {"id": "K12", "domain": "תיקון עולם", "metric": "PBL קהילתי", "target": 1, "actual": 0, "unit": "פרויקט", "linked": "C9", "tool": "תיק פרויקט ותוצר", "status": "בתכנון", "note": ""}, {"id": "K13", "domain": "תיקון עולם", "metric": "פעילות מקצועית למען הקהילה", "target": 3, "actual": 0, "unit": "פעולות", "linked": "C5,C6,C7,C8", "tool": "דוח ביצוע ותיעוד לפני ואחרי", "status": "בתכנון", "note": ""}, {"id": "K14", "domain": "בקרה", "metric": "דוחות רבעוניים", "target": 3, "actual": 0, "unit": "דוחות", "linked": "D2", "tool": "Dashboard או קובץ מעקב", "status": "בתכנון", "note": ""}, {"id": "K15", "domain": "בקרה", "metric": "דיגיטציה של נתונים", "target": 100, "actual": 0, "unit": "% פעולות במעקב", "linked": "D1", "tool": "טבלת מעקב דיגיטלית או מערכת גאנט", "status": "בתכנון", "note": ""}], "domains": ["תמונת עתיד", "מעורבות", "תיקון עולם", "בקרה"], "colors": {"תמונת עתיד": "#2563eb", "מעורבות": "#16a34a", "תיקון עולם": "#f97316", "בקרה": "#7c3aed"}, "statuses": ["בתכנון", "בתהליך", "הושלם", "נדחה"], "targets": ["כלל בית הספר", "ט", "י", "י״א", "י״ב", "ט עד י״ב", "י עד י״ב", "י״א וי״ב", "צוות מוביל", "קהילה ותלמידים"], "majors": ["כלל המגמות", "מיזוג אוויר", "חשמל", "אוטוטרוניקה", "מיזוג אוויר, חשמל, אוטוטרוניקה", "חשמל, מיזוג אוויר, אוטוטרוניקה"]};
+let db = JSON.parse(localStorage.getItem('segevGanttProV1') || 'null') || structuredClone(DEFAULT_DATA);
+let role = sessionStorage.getItem('segevGanttRole') || null;
+let currentScreen='home', chartView='Month', chart=null;
+const $=id=>document.getElementById(id);
+function saveDB(){localStorage.setItem('segevGanttProV1',JSON.stringify(db));renderAll();}
+function isAdmin(){return role==='admin'} function requireAdmin(){if(isAdmin())return true; alert('פעולה זו זמינה רק במצב עריכה מלאה'); return false}
+function esc(v){return String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))}
+function dateObj(s){return new Date(s+'T00:00:00')} function isLate(t){return t.status!=='הושלם' && dateObj(t.end)<new Date()}
+function statusPill(status,late=false){if(late)return '<span class="pill red">באיחור</span>';let cls=status==='הושלם'?'green':status==='בתהליך'?'orange':status==='נדחה'?'gray':'purple';return `<span class="pill ${cls}">${esc(status)}</span>`}
+function login(adminMode=true){if(!adminMode){role='guest';sessionStorage.setItem('segevGanttRole',role);showTerms();return}const u=$('loginUser').value.trim(),p=$('loginPass').value;if((u===db.settings.adminUser||u===db.settings.altUser)&&p===db.settings.password){role='admin';sessionStorage.setItem('segevGanttRole',role);showTerms()}else $('loginMsg').textContent='פרטי גישה שגויים'}
+function applyLogin(){if(role){$('loginOverlay').style.display='none';$('app').classList.add('logged');document.body.classList.toggle('guest',role==='guest')}else{$('loginOverlay').style.display='flex';$('app').classList.remove('logged')}}
+
+function showTerms(){
+  $('loginOverlay').style.display='none';
+  $('termsOverlay').style.display='flex';
+  $('termsCheck').checked=false;
+  $('termsCheck').disabled=true;
+  $('termsContinue').style.display='none';
+  $('termsCancel').style.display='none';
+  const body=$('termsBody');
+  body.scrollTop=0;
+}
+function approveTerms(){
+  $('termsOverlay').style.display='none';
+  $('app').classList.add('logged');
+  document.body.classList.toggle('guest',role==='guest');
+  renderAll();
+}
+function rejectTerms(){
+  role=null;
+  sessionStorage.removeItem('segevGanttRole');
+  $('termsOverlay').style.display='none';
+  $('app').classList.remove('logged');
+  document.body.classList.remove('guest');
+  $('loginUser').value='';
+  $('loginPass').value='';
+  $('loginMsg').textContent='';
+  $('blockOverlay').style.display='flex';
+}
+
+function init(){bindEvents();fillSelects();applyLogin();google.charts.setOnLoadCallback(()=>renderAll())}
+function bindEvents(){$('loginBtn').onclick=()=>login($('loginMode').value==='admin');$('guestBtn').onclick=()=>login(false);$('logoutBtn').onclick=()=>{role=null;sessionStorage.removeItem('segevGanttRole');$('loginUser').value='';$('loginPass').value='';$('loginMsg').textContent='';$('loginMode').value='admin';$('termsOverlay').style.display='none';applyLogin()};document.querySelectorAll('.navBtn').forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));$('quickAdd').onclick=()=>openTask();$('quickSave').onclick=()=>{if(requireAdmin())saveDB()};$('quickExport').onclick=()=>exportAllExcel();$('quickPrint').onclick=()=>printCurrentScreen();['filterDomain','filterStatus','filterFrom','filterTo'].forEach(id=>$(id).addEventListener('change',renderFilteredViews));
+['filterOwner','filterText'].forEach(id=>$(id).addEventListener('input',renderFilteredViews));$('clearFilters').onclick=()=>{['filterOwner','filterText','filterFrom','filterTo'].forEach(id=>$(id).value='');$('filterDomain').value='all';$('filterStatus').value='all';renderFilteredViews()};$('viewDay').onclick=()=>{chartView='Day';renderGantt()};$('viewWeek').onclick=()=>{chartView='Week';renderGantt()};$('viewMonth').onclick=()=>{chartView='Month';renderGantt()};$('addTaskBtn').onclick=()=>openTask();$('addKpiBtn').onclick=()=>openKpi();$('saveTaskBtn').onclick=e=>{e.preventDefault();saveTaskForm()};$('saveKpiBtn').onclick=e=>{e.preventDefault();saveKpiForm()};$('deleteTaskBtn').onclick=deleteCurrentTask;$('deleteKpiBtn').onclick=deleteCurrentKpi;$('monthSelect').onchange=renderMonthly;$('importJson').onchange=importJson;window.onresize=()=>renderGantt();$('termsBody').addEventListener('scroll',()=>{const b=$('termsBody');if(b.scrollTop+b.clientHeight>=b.scrollHeight-8){$('termsCheck').disabled=false;}});$('termsCheck').addEventListener('change',()=>{const ok=$('termsCheck').checked;$('termsContinue').style.display=ok?'inline-block':'none';$('termsCancel').style.display=ok?'inline-block':'none';});$('termsContinue').onclick=approveTerms;$('termsCancel').onclick=rejectTerms}
+function fillSelects(){
+  const oldDomain=$('filterDomain')?$('filterDomain').value:'all';
+  const oldStatus=$('filterStatus')?$('filterStatus').value:'all';
+  const oldMonth=$('monthSelect')?$('monthSelect').value:'0';
+  $('filterDomain').innerHTML='<option value="all">הכל</option>'+db.domains.map(d=>`<option>${d}</option>`).join('');
+  $('filterStatus').innerHTML='<option value="all">הכל</option>'+db.statuses.map(s=>`<option>${s}</option>`).join('');
+  if([...$('filterDomain').options].some(o=>o.value===oldDomain)) $('filterDomain').value=oldDomain;
+  if([...$('filterStatus').options].some(o=>o.value===oldStatus)) $('filterStatus').value=oldStatus;
+  ['tDomain','kDomain'].forEach(id=>$(id).innerHTML=db.domains.map(d=>`<option>${d}</option>`).join(''));
+  ['tStatus','kStatus'].forEach(id=>$(id).innerHTML=db.statuses.map(s=>`<option>${s}</option>`).join(''));
+  $('tTarget').innerHTML=db.targets.map(t=>`<option>${t}</option>`).join('');
+  $('tMajor').innerHTML=db.majors.map(m=>`<option>${m}</option>`).join('');
+  const months=['ספטמבר','אוקטובר','נובמבר','דצמבר','ינואר','פברואר','מרץ','אפריל','מאי','יוני'];
+  $('monthSelect').innerHTML=months.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+  $('monthSelect').value=oldMonth;
+}
+function showScreen(s){currentScreen=s;document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('screen-'+s).classList.add('active');document.querySelectorAll('.navBtn').forEach(b=>b.classList.toggle('active',b.dataset.screen===s));const names={home:'מסך ראשי',dashboard:'Dashboard',gantt:'לוח גאנט',activities:'פעילויות',kpi:'KPI ומדדים',monthly:'תכנית חודשית',evidence:'עדויות ביצוע',reports:'דוחות',settings:'הגדרות',backup:'גיבוי וייצוא'};$('pageTitle').textContent=names[s]||'מערכת';if(s==='gantt')renderGantt();if(s==='monthly')renderMonthly();if(s==='reports')buildReport('management')}
+function filteredTasks(){const fd=$('filterDomain')?.value||'all',fs=$('filterStatus')?.value||'all',owner=$('filterOwner')?.value.trim()||'',q=$('filterText')?.value.trim()||'',from=$('filterFrom')?.value||'',to=$('filterTo')?.value||'';return db.tasks.filter(t=>{if(fd!=='all'&&t.domain!==fd)return false;if(fs!=='all'&&t.status!==fs)return false;if(owner&&!t.owner.includes(owner))return false;if(q&&!(t.action.includes(q)||t.details.includes(q)||t.domain.includes(q)||t.product.includes(q)))return false;if(from&&t.start<from)return false;if(to&&t.end>to)return false;return true})}
+function metrics(){const total=db.tasks.length,planning=db.tasks.filter(t=>t.status==='בתכנון').length,process=db.tasks.filter(t=>t.status==='בתהליך').length,done=db.tasks.filter(t=>t.status==='הושלם').length,delayed=db.tasks.filter(isLate).length,avg=total?Math.round(db.tasks.reduce((s,t)=>s+Number(t.progress||0),0)/total):0,openKpi=db.kpis.filter(k=>Number(k.actual)<Number(k.target)).length;return{total,planning,process,done,delayed,avg,openKpi}}
+function card(label,value,cls=''){return `<div class="kpiCard ${cls}"><div class="kpiLabel">${label}</div><div class="kpiValue">${value}</div></div>`}
+function renderCards(){const m=metrics(),html=card('סך פעילויות',m.total)+card('בתהליך',m.process,'orange')+card('הושלם',m.done,'green')+card('באיחור',m.delayed,'red')+card('אחוז ביצוע שנתי',m.avg+'%','purple')+card('KPI פתוחים',m.openKpi,'orange')+card('בתכנון',m.planning)+card('תחומי פעולה',db.domains.length,'green');$('homeCards').innerHTML=html;$('dashCards').innerHTML=html}
+function renderUpcoming(){const rows=[...db.tasks].sort((a,b)=>a.start.localeCompare(b.start)).slice(0,10).map(t=>`<tr><td>${t.id}</td><td>${t.domain}</td><td>${t.action}</td><td>${t.start}</td><td>${t.end}</td><td>${statusPill(t.status,isLate(t))}</td><td>${t.owner}</td></tr>`).join('');$('upcomingTable').querySelector('tbody').innerHTML=rows}
+function renderDomainSummary(){$('domainSummary').querySelector('tbody').innerHTML=db.domains.map(d=>{const arr=db.tasks.filter(t=>t.domain===d),total=arr.length,planning=arr.filter(t=>t.status==='בתכנון').length,process=arr.filter(t=>t.status==='בתהליך').length,done=arr.filter(t=>t.status==='הושלם').length,late=arr.filter(isLate).length,avg=total?Math.round(arr.reduce((s,t)=>s+Number(t.progress||0),0)/total):0;return `<tr><td>${d}</td><td>${total}</td><td>${planning}</td><td>${process}</td><td>${done}</td><td>${late}</td><td>${avg}%</td></tr>`}).join('')}
+function renderGantt(){if(!google.visualization)return;const el=$('ganttChart');if(!el)return;const data=filteredTasks();if(!data.length){el.innerHTML='<div class="card">אין נתונים לתצוגה</div>';return}const dt=new google.visualization.DataTable();dt.addColumn({type:'string',id:'Domain'});dt.addColumn({type:'string',id:'Action'});dt.addColumn({type:'date',id:'Start'});dt.addColumn({type:'date',id:'End'});dt.addColumn({type:'string',role:'style'});data.forEach(t=>dt.addRow([t.domain,t.id+' • '+t.action,dateObj(t.start),dateObj(t.end),'color: '+(isLate(t)?'#dc2626':db.colors[t.domain]||'#0b63b6')]));chart=new google.visualization.Timeline(el);chart.draw(dt,{timeline:{groupByRowLabel:true,barLabelStyle:{fontSize:12}},hAxis:{format:chartView==='Day'?'d.M.yyyy':chartView==='Week'?'d.M':'MMM yyyy'}})}
+function renderTasks(){$('taskTable').querySelector('tbody').innerHTML=filteredTasks().map((t,i)=>`<tr><td>${i+1}</td><td>${t.id}</td><td>${t.domain}</td><td>${t.action}</td><td>${t.target}</td><td>${t.major}</td><td>${t.owner}</td><td>${t.start}</td><td>${t.end}</td><td>${statusPill(t.status,isLate(t))}</td><td>${t.progress||0}%</td><td>${t.product}</td><td>${t.evidence}</td><td class="adminOnly"><button class="btn" onclick="openTask('${t.id}')">עריכה</button></td></tr>`).join('')}
+function renderKpis(){$('kpiTable').querySelector('tbody').innerHTML=db.kpis.map((k,i)=>{const gap=Number(k.target)-Number(k.actual);return `<tr><td>${i+1}</td><td>${k.domain}</td><td>${k.metric}</td><td>${k.target}</td><td>${k.actual}</td><td>${gap}</td><td>${k.unit}</td><td>${k.linked}</td><td>${k.tool}</td><td>${statusPill(k.status)}</td><td class="adminOnly"><button class="btn" onclick="openKpi('${k.id}')">עריכה</button></td></tr>`}).join('')}
+function renderEvidence(){$('evidenceTable').querySelector('tbody').innerHTML=db.tasks.map(t=>`<tr><td>${t.id}</td><td>${t.action}</td><td>${t.product}</td><td>${t.evidence}</td><td>${t.owner}</td><td>${statusPill(t.status,isLate(t))}</td></tr>`).join('')}
+function renderMonthly(){const monthIndex=Number($('monthSelect').value||0),monthMap=[9,10,11,12,1,2,3,4,5,6],y=monthMap[monthIndex]>=9?2026:2027,m=String(monthMap[monthIndex]).padStart(2,'0'),arr=db.tasks.filter(t=>t.start.slice(0,7)<=`${y}-${m}`&&t.end.slice(0,7)>=`${y}-${m}`);$('monthPlan').innerHTML=arr.length?arr.map(t=>`<div class="monthItem"><h4>${t.id} • ${t.action}</h4><p><b>תחום:</b> ${t.domain}</p><p><b>אחראי:</b> ${t.owner}</p><p><b>תוצר:</b> ${t.product}</p><p><b>סטטוס:</b> ${statusPill(t.status,isLate(t))}</p></div>`).join(''):'<div class="monthItem">אין פעילויות לחודש זה</div>'}
+function renderSettings(){$('brandTitle').textContent=db.settings.title.replace('מערכת ','');$('brandSub').innerHTML=db.settings.school+'<br>'+db.settings.coordinator;$('setSchool').value=db.settings.school;$('setCoordinator').value=db.settings.coordinator;$('setTitle').value=db.settings.title;$('setYear').value=db.settings.year;$('setStart').value=db.settings.start;$('setEnd').value=db.settings.end;if($('setAdminUser')){$('setAdminUser').value=db.settings.adminUser||'';$('setAltUser').value=db.settings.altUser||'';$('setPassword').value='';$('setPassword2').value='';}}
+function saveSettings(){if(!requireAdmin())return;const newPass=$('setPassword')?$('setPassword').value:'';const newPass2=$('setPassword2')?$('setPassword2').value:'';if(newPass||newPass2){if(newPass!==newPass2){alert('אימות הסיסמה אינו תואם');return}if(newPass.length<4){alert('הסיסמה חייבת להכיל לפחות 4 תווים');return}}Object.assign(db.settings,{school:$('setSchool').value,coordinator:$('setCoordinator').value,title:$('setTitle').value,year:$('setYear').value,start:$('setStart').value,end:$('setEnd').value,adminUser:$('setAdminUser')?$('setAdminUser').value.trim():db.settings.adminUser,altUser:$('setAltUser')?$('setAltUser').value.trim():db.settings.altUser});if(newPass)db.settings.password=newPass;saveDB();alert('ההגדרות נשמרו בהצלחה')}
+let editingTask=null,editingKpi=null;
+function openTask(id=null){if(!requireAdmin())return;editingTask=id;const t=id?db.tasks.find(x=>x.id===id):{id:'N'+Date.now().toString(36),domain:db.domains[0],action:'פעילות חדשה',details:'',target:db.targets[0],major:db.majors[0],owner:'אמנה שלבי',partners:'',start:db.settings.start,end:db.settings.start,status:'בתכנון',progress:0,product:'',evidence:'',dependencies:''};$('tId').value=t.id;$('tDomain').value=t.domain;$('tAction').value=t.action;$('tDetails').value=t.details;$('tTarget').value=t.target;$('tMajor').value=t.major;$('tOwner').value=t.owner;$('tPartners').value=t.partners;$('tStart').value=t.start;$('tEnd').value=t.end;$('tStatus').value=t.status;$('tProgress').value=t.progress;$('tProduct').value=t.product;$('tEvidence').value=t.evidence;$('tDependencies').value=t.dependencies||'';$('deleteTaskBtn').style.visibility=id?'visible':'hidden';$('taskDlg').showModal()}
+function saveTaskForm(){if(!requireAdmin())return;const obj={id:$('tId').value.trim(),domain:$('tDomain').value,action:$('tAction').value,details:$('tDetails').value,target:$('tTarget').value,major:$('tMajor').value,owner:$('tOwner').value,partners:$('tPartners').value,start:$('tStart').value,end:$('tEnd').value,status:$('tStatus').value,progress:Number($('tProgress').value||0),product:$('tProduct').value,evidence:$('tEvidence').value,dependencies:$('tDependencies').value};if(editingTask)db.tasks=db.tasks.map(t=>t.id===editingTask?obj:t);else db.tasks.push(obj);closeDialog('taskDlg');saveDB()}
+function deleteCurrentTask(){if(!requireAdmin()||!editingTask)return;if(confirm('למחוק פעילות?')){db.tasks=db.tasks.filter(t=>t.id!==editingTask);closeDialog('taskDlg');saveDB()}}
+function openKpi(id=null){if(!requireAdmin())return;editingKpi=id;const k=id?db.kpis.find(x=>x.id===id):{id:'K'+Date.now().toString(36),domain:db.domains[0],metric:'מדד חדש',target:1,actual:0,unit:'יחידה',linked:'',tool:'',status:'בתכנון',note:''};$('kId').value=k.id;$('kDomain').value=k.domain;$('kMetric').value=k.metric;$('kTarget').value=k.target;$('kActual').value=k.actual;$('kUnit').value=k.unit;$('kLinked').value=k.linked;$('kStatus').value=k.status;$('kTool').value=k.tool;$('kNote').value=k.note;$('deleteKpiBtn').style.visibility=id?'visible':'hidden';$('kpiDlg').showModal()}
+function saveKpiForm(){if(!requireAdmin())return;const obj={id:$('kId').value.trim(),domain:$('kDomain').value,metric:$('kMetric').value,target:Number($('kTarget').value||0),actual:Number($('kActual').value||0),unit:$('kUnit').value,linked:$('kLinked').value,tool:$('kTool').value,status:$('kStatus').value,note:$('kNote').value};if(editingKpi)db.kpis=db.kpis.map(k=>k.id===editingKpi?obj:k);else db.kpis.push(obj);closeDialog('kpiDlg');saveDB()}
+function deleteCurrentKpi(){if(!requireAdmin()||!editingKpi)return;if(confirm('למחוק KPI?')){db.kpis=db.kpis.filter(k=>k.id!==editingKpi);closeDialog('kpiDlg');saveDB()}}
+function closeDialog(id){$(id).close()}
+function buildReport(type,btn=null){
+  document.querySelectorAll('.reportBtn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active'); else {const b=document.querySelector(`.reportBtn[data-report="${type}"]`); if(b) b.classList.add('active');}
+  const m=metrics(), late=db.tasks.filter(isLate), open=db.tasks.filter(t=>t.status!=='הושלם');
+  const domainRows=db.domains.map(d=>{
+    const arr=db.tasks.filter(t=>t.domain===d), total=arr.length, done=arr.filter(t=>t.status==='הושלם').length, process=arr.filter(t=>t.status==='בתהליך').length, delayed=arr.filter(isLate).length, avg=total?Math.round(arr.reduce((s,t)=>s+Number(t.progress||0),0)/total):0;
+    return `<tr><td>${d}</td><td>${total}</td><td>${process}</td><td>${done}</td><td>${delayed}</td><td>${avg}%</td></tr>`;
+  }).join('');
+  const openRows=open.slice(0,18).map(t=>`<tr><td>${t.id}</td><td>${t.domain}</td><td>${t.action}</td><td>${t.owner}</td><td>${statusPill(t.status,isLate(t))}</td><td>${t.product}</td></tr>`).join('') || '<tr><td colspan="6">אין מוקדי טיפול פתוחים</td></tr>';
+  const lateRows=late.map(t=>`<tr><td>${t.id}</td><td>${t.domain}</td><td>${t.action}</td><td>${t.owner}</td><td>${t.end}</td><td>${t.product}</td></tr>`).join('') || '<tr><td colspan="6">אין פעילויות באיחור</td></tr>';
+  const kpiRows=db.kpis.map(k=>{
+    const gap=Number(k.target)-Number(k.actual);
+    return `<tr><td>${k.domain}</td><td>${k.metric}</td><td>${k.target}</td><td>${k.actual}</td><td>${gap}</td><td>${k.linked}</td><td>${k.tool}</td></tr>`;
+  }).join('');
+  let title='דוח הנהלה';
+  if(type==='quarter') title='דוח רבעוני';
+  if(type==='delays') title='דוח חריגים ואיחורים';
+  if(type==='domain') title='דוח לפי תחום';
+  let html=`<div class="reportHeaderPro"><h3>${title}</h3><p><b>${db.settings.school}</b> | רכזת: <b>${db.settings.coordinator}</b> | שנת לימודים: <b>${db.settings.year}</b><br>זכויות יוצרים: © אמנה שלבי | מועד הפקה: ${new Date().toLocaleDateString('he-IL')}</p></div>
+  <div class="reportGridPro">
+    <div class="reportMetricPro"><b>סך פעילויות</b><span>${m.total}</span></div>
+    <div class="reportMetricPro orange"><b>בתהליך</b><span>${m.process}</span></div>
+    <div class="reportMetricPro green"><b>הושלם</b><span>${m.done}</span></div>
+    <div class="reportMetricPro red"><b>באיחור</b><span>${m.delayed}</span></div>
+    <div class="reportMetricPro purple"><b>אחוז ביצוע</b><span>${m.avg}%</span></div>
+    <div class="reportMetricPro orange"><b>KPI פתוחים</b><span>${m.openKpi}</span></div>
+    <div class="reportMetricPro"><b>בתכנון</b><span>${m.planning}</span></div>
+    <div class="reportMetricPro green"><b>תחומי פעולה</b><span>${db.domains.length}</span></div>
+  </div>`;
+  if(type==='delays'){
+    html+=`<div class="reportPanelPro"><h4>פעילויות באיחור ודורשות טיפול</h4><div class="inner"><table class="reportTablePro"><thead><tr><th>קוד</th><th>תחום</th><th>פעולה</th><th>אחראי</th><th>תאריך סיום</th><th>תוצר</th></tr></thead><tbody>${lateRows}</tbody></table></div></div>`;
+  } else if(type==='domain'){
+    html+=`<div class="reportPanelPro"><h4>פילוח ביצוע לפי תחום</h4><div class="inner"><table class="reportTablePro"><thead><tr><th>תחום</th><th>סך פעילויות</th><th>בתהליך</th><th>הושלם</th><th>באיחור</th><th>ממוצע התקדמות</th></tr></thead><tbody>${domainRows}</tbody></table></div></div>`;
+  } else {
+    html+=`<div class="reportPanelPro"><h4>מוקדי טיפול פתוחים</h4><div class="inner"><table class="reportTablePro"><thead><tr><th>קוד</th><th>תחום</th><th>פעולה</th><th>אחראי</th><th>סטטוס</th><th>תוצר</th></tr></thead><tbody>${openRows}</tbody></table></div></div>
+    <div class="reportPanelPro"><h4>מדדי KPI וביצוע</h4><div class="inner"><table class="reportTablePro"><thead><tr><th>תחום</th><th>מדד</th><th>יעד</th><th>ביצוע</th><th>פער</th><th>פעילות מקושרת</th><th>כלי מדידה</th></tr></thead><tbody>${kpiRows}</tbody></table></div></div>
+    <div class="reportPanelPro"><h4>המלצות להמשך</h4><div class="inner">להמשיך בקרה חודשית, לעדכן סטטוסים ואחוזי התקדמות, לצרף עדויות ביצוע, להפיק דוח רבעוני ולהתאים את התכנית על בסיס נתוני הביצוע.</div></div>`;
+  }
+  html+=`<div class="reportFooterPro">© אמנה שלבי • מערכת גאנט חינוך חברתי יוצר PRO • אין להעתיק, להדפיס או להפיץ ללא אישור מראש ובכתב</div>`;
+  $('reportBox').innerHTML=html;
+}
+function copyReport(){navigator.clipboard.writeText($('reportBox').innerText)}function downloadReport(){downloadBlob(new Blob([$('reportBox').innerText],{type:'text/plain;charset=utf-8'}),'דוח_גאנט_שגב_שלום.txt')}
+function exportAllExcel(){const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(db.tasks),'פעילויות');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(db.kpis),'KPI');XLSX.writeFile(wb,'גאנט_חינוך_חברתי_שגב_שלום.xlsx')}
+function exportActivities(){const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(filteredTasks()),'פעילויות');XLSX.writeFile(wb,'פעילויות_גאנט.xlsx')}function exportKpis(){const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(db.kpis),'KPI');XLSX.writeFile(wb,'KPI_גאנט.xlsx')}
+function exportJson(){downloadBlob(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'גיבוי_גאנט_שגב_שלום.json')}
+function importJson(e){if(!requireAdmin())return;const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);saveDB()}catch(err){alert('קובץ לא תקין')}};r.readAsText(f)}
+function resetData(){if(!requireAdmin())return;if(confirm('לאפס את כל הנתונים לברירת מחדל?')){db=structuredClone(DEFAULT_DATA);saveDB()}}
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}function preparePrintTarget(screenId){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('printTarget'));
+  const target=$(screenId);
+  if(target) target.classList.add('printTarget');
+  let old=document.getElementById('printHeaderOnly');
+  if(old) old.remove();
+  const header=document.createElement('div');
+  header.id='printHeaderOnly';
+  header.className='printHeaderOnly';
+  header.innerHTML=`<h1>${db.settings.title} • ${db.settings.school}</h1><p>רכזת: ${db.settings.coordinator} | שנת לימודים: ${db.settings.year} | © אמנה שלבי</p>`;
+  document.querySelector('.content').prepend(header);
+  setTimeout(()=>{window.print(); setTimeout(()=>{document.querySelectorAll('.screen').forEach(s=>s.classList.remove('printTarget')); header.remove();},300);},160);
+}
+function printSection(id){showScreen(id.replace('screen-',''));preparePrintTarget(id)}
+function printCurrentScreen(){preparePrintTarget('screen-'+currentScreen)}
+function renderFilteredViews(){renderTasks();renderGantt();}
+function renderAll(){renderSettings();renderCards();renderUpcoming();renderDomainSummary();renderTasks();renderKpis();renderEvidence();renderMonthly();renderGantt();applyLogin()}
+init();
+</script>
+<div class="systemFooter">© אמנה שלבי • מערכת גאנט חינוך חברתי יוצר PRO • בית ספר טכנולוגי שגב שלום</div>
+
+<script>
+/* מערכת גאנט PRO גרסה 2, עברית בלבד, שדרוגים ללא שינוי בסיס */
+(function(){
+  const BACKUP_KEY='segevGanttProV2Backups';
+  const MAX_BACKUPS=30;
+  const $id=id=>document.getElementById(id);
+  const q=(s,r=document)=>r.querySelector(s);
+  const qa=(s,r=document)=>Array.from(r.querySelectorAll(s));
+  function pad(n){return String(n).padStart(2,'0')}
+  function stamp(){const d=new Date();return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
+  function clone(x){return JSON.parse(JSON.stringify(x))}
+  function backups(){try{return JSON.parse(localStorage.getItem(BACKUP_KEY)||'[]')}catch(e){return[]}}
+  function saveBackups(list){localStorage.setItem(BACKUP_KEY,JSON.stringify(list.slice(0,MAX_BACKUPS)))}
+  window.createBackupV2=function(reason='גיבוי ידני'){
+    if(typeof db==='undefined')return;
+    const list=backups();
+    list.unshift({id:'BKP-'+Date.now(),time:stamp(),reason,db:clone(db)});
+    saveBackups(list);
+    renderBackupsV2();
+  }
+  window.restoreBackupV2=function(id){
+    const b=backups().find(x=>x.id===id);
+    if(!b)return alert('הגיבוי לא נמצא.');
+    if(!confirm('לשחזר את הגיבוי שנבחר? הנתונים הנוכחיים יוחלפו.'))return;
+    createBackupV2('לפני שחזור גיבוי');
+    db=clone(b.db); saveDB(); location.reload();
+  }
+  window.deleteBackupV2=function(id){
+    if(!confirm('למחוק את הגיבוי שנבחר?'))return;
+    saveBackups(backups().filter(x=>x.id!==id)); renderBackupsV2();
+  }
+  function wrap(fnName,label){
+    const old=window[fnName]; if(typeof old!=='function'||old.__v2)return;
+    window[fnName]=function(){createBackupV2('לפני '+label); const r=old.apply(this,arguments); setTimeout(()=>createBackupV2('אחרי '+label),150); return r;};
+    window[fnName].__v2=true;
+  }
+  function protect(fnName,label){
+    const old=window[fnName]; if(typeof old!=='function'||old.__v2p)return;
+    window[fnName]=function(){if(!confirm('אישור פעולה רגישה: '+label+'\nמומלץ לוודא שיש גיבוי לפני המשך.'))return; createBackupV2('לפני '+label); return old.apply(this,arguments);};
+    window[fnName].__v2p=true;
+  }
+  function domainColor(d){d=String(d||''); if(d.includes('תמונת עתיד'))return '#2563eb'; if(d.includes('מעורבות'))return '#06b6d4'; if(d.includes('תיקון עולם'))return '#16a34a'; if(d.includes('בקרה'))return '#f97316'; return '#0b63b6'}
+  function late(t){try{return typeof isLate==='function'?isLate(t):(t.status!=='הושלם'&&new Date(t.end)<new Date())}catch(e){return false}}
+  function closeSoon(t){if(!t.end||t.status==='הושלם')return false; const diff=(new Date(t.end+'T23:59:59')-new Date())/86400000; return diff>=0&&diff<=21}
+  function missingEvidence(t){return !(t.evidence||'').trim() || (t.evidenceStatus||'').includes('לא צורפה')}
+  function metric(){const tasks=db.tasks||[],kpis=db.kpis||[]; const total=tasks.length,done=tasks.filter(t=>t.status==='הושלם').length,lateN=tasks.filter(late).length,avg=total?Math.round(tasks.reduce((s,t)=>s+Number(t.progress||0),0)/total):0,miss=tasks.filter(missingEvidence).length,soon=tasks.filter(closeSoon).length,open=kpis.filter(k=>Number(k.actual||0)<Number(k.target||0)).length;return{total,done,lateN,avg,miss,soon,open}}
+  function card(label,val,cls=''){return `<div class="v2card ${cls}"><b>${label}</b><span>${val}</span></div>`}
+  function addStyles(){if($id('v2styles'))return; const st=document.createElement('style'); st.id='v2styles'; st.textContent=`
+    .v2hero{background:linear-gradient(135deg,#0b2f63,#0b63b6);color:white;border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 12px 32px rgba(11,47,99,.18)}.v2hero h2{margin:0 0 8px;font-size:30px}.v2hero p{margin:0;line-height:1.7}.v2cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:18px 0}.v2card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;border-right:7px solid #0b63b6;box-shadow:0 8px 22px rgba(16,32,51,.08)}.v2card b{display:block;color:var(--muted);margin-bottom:7px}.v2card span{font-size:30px;font-weight:900;color:#0b2f63}.v2card.green{border-right-color:#16a34a}.v2card.red{border-right-color:#dc2626}.v2card.orange{border-right-color:#f97316}.v2card.purple{border-right-color:#7c3aed}.v2card.teal{border-right-color:#06b6d4}.v2panel{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:18px;box-shadow:0 6px 20px rgba(16,32,51,.08)}.v2grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.v2table{width:100%;border-collapse:collapse;background:white}.v2table th,.v2table td{border:1px solid var(--line);padding:10px;text-align:center;vertical-align:middle}.v2table th{background:#eef3f8;color:#0b2f63}.v2dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:7px;vertical-align:middle}.danger{background:#dc2626!important;color:white!important;border-color:#dc2626!important}.v2sign{text-align:left;font-weight:900;color:#0b2f63;margin-top:25px}.evidenceSelect{min-width:150px;padding:7px;border:1px solid var(--line);border-radius:10px}.domainColorBox{display:inline-block;width:13px;height:13px;border-radius:4px;margin-left:6px}@media(max-width:900px){.v2grid2{grid-template-columns:1fr}}@media print{body[data-print-v2] .sidebar,body[data-print-v2] .topbar,body[data-print-v2] .noPrint{display:none!important}body[data-print-v2] .main{margin:0!important;width:100%!important}body[data-print-v2] .screen{display:none!important}body[data-print-v2="executive"] #screen-executive,body[data-print-v2="urgent"] #screen-urgent,body[data-print-v2="readyReport"] #screen-readyReport{display:block!important}.v2panel,.v2card{box-shadow:none!important}}`;
+    document.head.appendChild(st);
+  }
+  function addScreen(id,title,icon){
+    if(!$id('screen-'+id)){const s=document.createElement('section');s.className='screen';s.id='screen-'+id;(q('.content')||document.body).appendChild(s)}
+    if(!q(`.navBtn[data-screen="${id}"]`)){const b=document.createElement('button');b.className='navBtn';b.dataset.screen=id;b.textContent=(icon||'')+' '+title;b.onclick=()=>showScreen(id);(q('.sidebar')||q('aside')).appendChild(b)}
+  }
+  function renderExecutive(){const el=$id('screen-executive');if(!el||typeof db==='undefined')return; const m=metric(); const by={}; (db.tasks||[]).forEach(t=>{by[t.domain]=by[t.domain]||{total:0,done:0,late:0};by[t.domain].total++;if(t.status==='הושלם')by[t.domain].done++;if(late(t))by[t.domain].late++}); el.innerHTML=`<div class="v2hero"><h2>תצוגת הנהלה</h2><p>מבט ניהולי מרוכז על התקדמות התכנית, מדדי ביצוע, פערים ומוקדי טיפול.</p></div><div class="v2cards">${card('סך פעילויות',m.total)}${card('הושלם',m.done,'green')}${card('אחוז ביצוע',m.avg+'%','orange')}${card('באיחור',m.lateN,'red')}${card('KPI פתוחים',m.open,'purple')}${card('ללא עדות ביצוע',m.miss,'teal')}${card('סיום קרוב',m.soon,'orange')}</div><div class="v2grid2"><div class="v2panel"><h3>פילוח לפי תחום</h3><table class="v2table"><thead><tr><th>תחום</th><th>סך</th><th>הושלם</th><th>באיחור</th></tr></thead><tbody>${Object.entries(by).map(([d,v])=>`<tr><td><span class="v2dot" style="background:${domainColor(d)}"></span>${d}</td><td>${v.total}</td><td>${v.done}</td><td>${v.late}</td></tr>`).join('')}</tbody></table></div><div class="v2panel"><h3>המלצות להמשך</h3><p>להמשיך בבקרה חודשית, לעדכן סטטוסים ואחוזי התקדמות, לוודא צירוף עדויות ביצוע, ולקיים דיון רבעוני על פערים והצלחות.</p><button class="btn primary noPrint" onclick="printV2('executive')">הדפסת תצוגת הנהלה</button></div></div>`}
+  function renderUrgent(){const el=$id('screen-urgent');if(!el||typeof db==='undefined')return; const rows=(db.tasks||[]).filter(t=>late(t)||missingEvidence(t)||closeSoon(t)||Number(t.progress||0)<20).map(t=>{const reasons=[late(t)?'באיחור':'',missingEvidence(t)?'חסרה עדות ביצוע':'',closeSoon(t)?'סיום קרוב':'',Number(t.progress||0)<20?'התקדמות נמוכה':''].filter(Boolean).join(', ');return `<tr><td>${t.id}</td><td>${t.domain}</td><td>${t.action}</td><td>${t.owner}</td><td>${t.end}</td><td>${t.progress||0}%</td><td>${reasons}</td></tr>`}).join(''); el.innerHTML=`<div class="v2hero"><h2>משימות לטיפול מיידי</h2><p>ריכוז פעילויות באיחור, ללא עדות ביצוע, עם התקדמות נמוכה או מועד סיום קרוב.</p></div><div class="v2panel"><table class="v2table"><thead><tr><th>קוד</th><th>תחום</th><th>פעולה</th><th>אחראי</th><th>סיום</th><th>התקדמות</th><th>סיבת טיפול</th></tr></thead><tbody>${rows||'<tr><td colspan="7">אין משימות חריגות לטיפול מיידי.</td></tr>'}</tbody></table></div>`}
+  function renderReadyReport(){const el=$id('screen-readyReport');if(!el||typeof db==='undefined')return; const m=metric(); el.innerHTML=`<div class="v2hero"><h2>דוח מסכם מוכן לשליחה</h2><p>בית ספר טכנולוגי שגב שלום • אמנה שלבי • רכזת חינוך חברתי</p></div><div class="v2panel"><div class="v2cards">${card('סך פעילויות',m.total)}${card('הושלם',m.done,'green')}${card('אחוז ביצוע',m.avg+'%','orange')}${card('באיחור',m.lateN,'red')}${card('KPI פתוחים',m.open,'purple')}</div><h3>פעילויות מרכזיות</h3><table class="v2table"><thead><tr><th>קוד</th><th>תחום</th><th>פעולה</th><th>אחראי</th><th>סטטוס</th><th>תוצר</th></tr></thead><tbody>${(db.tasks||[]).slice(0,22).map(t=>`<tr><td>${t.id}</td><td>${t.domain}</td><td>${t.action}</td><td>${t.owner}</td><td>${t.status}</td><td>${t.product}</td></tr>`).join('')}</tbody></table><h3>המלצות להמשך</h3><p>להמשיך בבקרה חודשית, לעדכן נתונים, לצרף עדויות ביצוע ולהפיק לקחים מתמשכים.</p><div class="v2sign">אמנה שלבי<br>רכזת חינוך חברתי</div></div><div class="noPrint"><button class="btn primary" onclick="printV2('readyReport')">הדפסת דוח</button><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('screen-readyReport').innerText);alert('הדוח הועתק')">העתקת דוח</button></div>`}
+  function renderBackups(){const el=$id('screen-backups'); if(!el)return; const list=backups(); el.innerHTML=`<div class="v2hero"><h2>גיבויים ושחזור גרסאות</h2><p>שמירת גרסאות מקומית ושחזור נתונים במקרה של טעות.</p></div><div class="v2panel noPrint"><button class="btn primary" onclick="createBackupV2('גיבוי ידני')">יצירת גיבוי ידני</button></div><div class="v2panel"><table class="v2table"><thead><tr><th>מועד</th><th>פעולה</th><th>שחזור</th><th>מחיקה</th></tr></thead><tbody>${list.length?list.map(b=>`<tr><td>${b.time}</td><td>${b.reason}</td><td><button class="btn" onclick="restoreBackupV2('${b.id}')">שחזור</button></td><td><button class="btn danger" onclick="deleteBackupV2('${b.id}')">מחיקה</button></td></tr>`).join(''):'<tr><td colspan="4">עדיין אין גיבויים.</td></tr>'}</tbody></table></div>`}
+  window.printV2=function(which){document.body.setAttribute('data-print-v2',which);window.print();setTimeout(()=>document.body.removeAttribute('data-print-v2'),500)}
+  function addEvidenceControls(){const tb=q('#taskTable tbody'); if(!tb)return; qa('tr',tb).forEach((tr,i)=>{const t=(filteredTasks&&filteredTasks()[i])||(db.tasks||[])[i]; if(!t)return; const td=tr.children[12]; if(td&&!td.querySelector('select')){const sel=document.createElement('select');sel.className='evidenceSelect adminOnly';['לא צורפה עדות','צורפה תמונה','צורף קישור','צורף דוח','צורפה רשימת נוכחות'].forEach(v=>{const o=document.createElement('option');o.textContent=v;o.value=v;sel.appendChild(o)});sel.value=t.evidenceStatus||'לא צורפה עדות';sel.onchange=()=>{t.evidenceStatus=sel.value;saveDB()};td.appendChild(document.createElement('br'));td.appendChild(sel)}})}
+  function addCurrentMonthBtn(){const f=$id('filters'); if(!f||$id('currentMonthBtnV2'))return; const b=document.createElement('button');b.id='currentMonthBtnV2';b.className='btn';b.textContent='החודש הנוכחי';b.onclick=()=>{const d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),last=new Date(y,d.getMonth()+1,0).getDate();$id('filterFrom').value=`${y}-${m}-01`;$id('filterTo').value=`${y}-${m}-${String(last).padStart(2,'0')}`;renderFilteredViews()};f.appendChild(b)}
+  const oldShow=window.showScreen; window.showScreen=function(s){oldShow(s); if(s==='executive')renderExecutive(); if(s==='urgent')renderUrgent(); if(s==='readyReport')renderReadyReport(); if(s==='backups')renderBackups(); addCurrentMonthBtn(); setTimeout(addEvidenceControls,100)}
+  const oldRenderAll=window.renderAll; window.renderAll=function(){oldRenderAll(); renderExecutive(); renderUrgent(); renderReadyReport(); renderBackups(); addCurrentMonthBtn(); addEvidenceControls()}
+  function initV2(){addStyles(); addScreen('executive','תצוגת הנהלה','📊'); addScreen('urgent','לטיפול מיידי','⚠️'); addScreen('readyReport','דוח לשליחה','📄'); addScreen('backups','גיבויים','🛡️'); wrap('saveDB','שמירת נתונים'); wrap('saveTaskForm','שמירת פעילות'); wrap('saveKpiForm','שמירת KPI'); protect('resetData','איפוס נתונים'); addCurrentMonthBtn(); renderAll(); createBackupV2('טעינת גרסה 2')}
+  setTimeout(initV2,700); window.addEventListener('load',()=>setTimeout(initV2,1200));
+})();
+</script>
+
+</body>
+</html>
